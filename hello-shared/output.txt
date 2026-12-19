@@ -1,0 +1,18 @@
+$ file hello libmessage.so
+hello:         ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, BuildID[sha1]=1a639dfddb25b3934202c0943232ccc43508425f, for GNU/Linux 3.7.0, not stripped
+libmessage.so: ELF 64-bit LSB shared object, ARM aarch64, version 1 (SYSV), dynamically linked, BuildID[sha1]=a8cd38c19d6590a34e3c77ad4bfa0f03b9d19830, not stripped
+
+$ aarch64-linux-gnu-readelf -d hello | grep -E "NEEDED|RUNPATH|RPATH"
+ 0x0000000000000001 (NEEDED)             Shared library: [libmessage.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN]
+
+$ aarch64-linux-gnu-readelf --dyn-syms hello | grep print_message
+     6: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND print_message
+
+$ aarch64-linux-gnu-readelf --dyn-syms libmessage.so | grep -E "print_message|puts|printf"
+     6: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND puts@GLIBC_2.17 (2)
+     8: 00000000000005f0    32 FUNC    GLOBAL DEFAULT   11 print_message
+
+$ aarch64-linux-gnu-readelf -d libmessage.so | grep NEEDED
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
