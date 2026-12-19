@@ -1,0 +1,11 @@
+=~=~=~=~=~=~=~=~=~=~=~= PuTTY log 2026.12.19 17:32:16 =~=~=~=~=~=~=~=~=~=~=~=
+
+
+U-Boot 2024.10 (Dec 19 2026 - 17:00:37 -0600)
+
+DRAM:  947 MiB (effective 3.9 GiB)
+RPI 4 Model B (0xc03115)
+mbox: Timeout waiting for response
+bcm2835: Could not set module 3 power state
+initcall failed at call 0000000000003a78 (err=-5)
+### ERROR ### Please RESET the board ###

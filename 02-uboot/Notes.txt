@@ -1,0 +1,12 @@
+For some reason regardless of what I did I would get an error on boot. I tried:
+
+U-boot v2026.07 and v2024.10
+The firmware dtb and u-boot's dtb
+Laptop USB power and a 2 different 5V 3A power supplies
+Old EEPROM and erased that and replaced it with new EEPROM
+
+I was not able to figure out what I did wrong. I am pretty sure I did everything exact compared to the 
+lecture video and the GitHub repo.
+
+The only time I got it working was using the Raspberry Pi Flasher for the rpi4b and using an ubuntu
+image.
